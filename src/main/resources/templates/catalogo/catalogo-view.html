@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Dinámico - Medina Fragrances</title>
+    <meta name="description" content="Explora nuestro catálogo dinámico de fragancias originales.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3.8 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+    <!-- Tu CSS Personalizado -->
+    <link rel="stylesheet" th:href="@{/css/Styles.css}">
+</head>
+<body>
+  <div class="top-bar text-center py-2">
+    <small>ENVÍO GRATIS EN PEDIDOS MAYORES A S/. 350 - LIMA</small>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand" th:href="@{/}">
+        <span class="brand-name">MEDINA FRAGRANCES</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" th:href="@{/}">INICIO</a></li>
+          <li class="nav-item"><a class="nav-link active" th:href="@{/catalogo}">CATÁLOGO</a></li>
+          <li class="nav-item"><a class="nav-link" href="marcas.html">MARCAS</a></li>
+          <li class="nav-item"><a class="nav-link" href="decants.html">DECANTS</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">CONTACTO</a></li>
+        </ul>
+      </div>
+      <div class="navbar-nav flex-row gap-3 align-items-center">
+        <a class="nav-link" href="#"><i class="bi bi-person"></i></a>
+        <a class="nav-link" href="#"><i class="bi bi-search"></i></a>
+        <a class="nav-link position-relative" href="#">
+          <i class="bi bi-bag"></i>
+          <span class="cart-counter position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem; display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold mb-3">NUESTRO CATÁLOGO</h1>
+        <p class="text-muted" th:text="${fragancias.size()} + ' productos disponibles'">0 productos disponibles</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6" th:each="fragancia : ${fragancias}">
+          <div class="card h-100 shadow-sm">
+            <img class="card-img-top" th:src="@{${fragancia.imageUrl}}" th:alt="${fragancia.name}">
+            <div class="card-body">
+              <span class="badge bg-dark mb-2" th:text="${fragancia.discountLabel}">Destacado</span>
+              <h5 class="card-title" th:text="${fragancia.name}">Nombre</h5>
+              <p class="card-text text-muted" th:text="${fragancia.brand}">Marca</p>
+              <p class="card-text" th:text="${fragancia.description}">Descripción breve</p>
+            </div>
+            <div class="card-footer bg-white border-top-0">
+              <div class="d-flex justify-content-between align-items-center">
+                <strong class="text-dark" th:text="${fragancia.priceFormatted}">S/. 0.00</strong>
+                <button class="btn btn-outline-dark btn-sm">AÑADIR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
