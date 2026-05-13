@@ -12,21 +12,16 @@ public class HomeController {
         return "home/index";
     }
 
-    @GetMapping({"/catalogo", "/catalogo.html"})
-    public String catalogo() {
-        return "catalogo";
-    }
-
-    @GetMapping({"/marcas", "/marcas.html"})
+@GetMapping({"/marcas", "/marcas.html"})
     public String marcas() {
         return "marcas";
     }
-
+      
     @GetMapping({"/decants", "/decants.html"})
     public String decants() {
         return "decants";
     }
-
+    
     @GetMapping({"/contacto", "/contacto.html"})
     public String contacto() {
         return "contacto";

@@ -86,7 +86,7 @@ const CartModule = {
         <div class="text-center py-5 text-muted">
           <i class="bi bi-bag-x display-4 d-block mb-3"></i>
           <p class="mb-2">Tu carrito está vacío</p>
-          <a href="catalogo.html" class="btn btn-sm btn-outline-dark mt-2">
+          <a href="/catalogo" class="btn btn-sm btn-outline-dark mt-2">
             <i class="bi bi-grid me-1"></i>IR AL CATÁLOGO
           </a>
         </div>`;
