@@ -303,3 +303,72 @@ window.openDecantModal = openDecantModal;
 window.selectDecantSize = selectDecantSize;
 window.addToCartFromModal = addToCartFromModal;
 window.buyNowFromModal = buyNowFromModal;
+
+
+// =========================================
+// Login & Registo
+// =========================================
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // 1. GESTIÓN DEL NAVBAR
+    const nombreGuardado = localStorage.getItem('usuarioNombre');
+    const iconoUsuario = document.querySelector('.bi-person');
+
+    if (nombreGuardado && iconoUsuario) {
+        const contenedor = iconoUsuario.parentElement;
+        contenedor.innerHTML = `
+            <div class="d-flex align-items-center">
+                <span class="me-2 small fw-bold text-dark text-uppercase">HOLA, ${nombreGuardado}</span>
+                <a href="#" id="btnLogout" class="text-danger small text-decoration-none ms-2">SALIR</a>
+            </div>
+        `;
+        document.getElementById('btnLogout').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('usuarioNombre');
+            window.location.href = '/';
+        });
+    }
+
+    // 2. REGISTRO
+    const formReg = document.getElementById('formRegister');
+    if (formReg) {
+        formReg.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('regNombre').value;
+            const email = document.getElementById('regEmail').value;
+            const pass = document.getElementById('regPass').value;
+
+            let usuarios = JSON.parse(localStorage.getItem('usuarios_registrados')) || [];
+            
+            usuarios.push({ nombre: nombre, email: email, pass: pass });
+            localStorage.setItem('usuarios_registrados', JSON.stringify(usuarios));
+
+            alert("Registro exitoso. Ahora puedes iniciar sesión.");
+            window.location.href = '/login';
+        });
+    }
+
+    // 3. LOGIN
+    const formLog = document.getElementById('formLogin');
+    if (formLog) {
+        formLog.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const emailIngresado = document.getElementById('loginEmail').value;
+            const passIngresada = document.getElementById('loginPass').value;
+
+            let usuarios = JSON.parse(localStorage.getItem('usuarios_registrados')) || [];
+
+            const usuarioEncontrado = usuarios.find(u => u.email === emailIngresado && u.pass === passIngresada);
+
+            if (usuarioEncontrado) {
+                const primerNombre = usuarioEncontrado.nombre.trim().split(' ')[0];
+                localStorage.setItem('usuarioNombre', primerNombre.toUpperCase());
+                window.location.href = '/';
+            } else {
+                alert("Correo o contraseña incorrectos. ¿Ya te registraste?");
+            }
+        });
+    }
+});
